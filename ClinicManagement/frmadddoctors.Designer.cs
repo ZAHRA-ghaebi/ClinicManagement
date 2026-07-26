@@ -31,12 +31,12 @@
             this.txtLastName = new System.Windows.Forms.TextBox();
             this.txtName = new System.Windows.Forms.TextBox();
             this.txtMedicalCouncil = new System.Windows.Forms.TextBox();
-            this.txtSpecialties = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.btnsave = new System.Windows.Forms.Button();
+            this.txtSpecialties = new System.Windows.Forms.RichTextBox();
             this.SuspendLayout();
             // 
             // txtLastName
@@ -62,14 +62,6 @@
             this.txtMedicalCouncil.Name = "txtMedicalCouncil";
             this.txtMedicalCouncil.Size = new System.Drawing.Size(172, 34);
             this.txtMedicalCouncil.TabIndex = 2;
-            // 
-            // txtSpecialties
-            // 
-            this.txtSpecialties.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSpecialties.Location = new System.Drawing.Point(283, 268);
-            this.txtSpecialties.Name = "txtSpecialties";
-            this.txtSpecialties.Size = new System.Drawing.Size(172, 34);
-            this.txtSpecialties.TabIndex = 3;
             // 
             // label1
             // 
@@ -122,23 +114,30 @@
             this.btnsave.UseVisualStyleBackColor = true;
             this.btnsave.Click += new System.EventHandler(this.btnsave_Click);
             // 
+            // txtSpecialties
+            // 
+            this.txtSpecialties.Location = new System.Drawing.Point(283, 263);
+            this.txtSpecialties.Name = "txtSpecialties";
+            this.txtSpecialties.Size = new System.Drawing.Size(173, 88);
+            this.txtSpecialties.TabIndex = 9;
+            this.txtSpecialties.Text = "";
+            // 
             // frmadddoctors
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.txtSpecialties);
             this.Controls.Add(this.btnsave);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.txtSpecialties);
             this.Controls.Add(this.txtMedicalCouncil);
             this.Controls.Add(this.txtName);
             this.Controls.Add(this.txtLastName);
             this.Name = "frmadddoctors";
             this.Text = "frmadddoctors";
-          //  this.Load += new System.EventHandler(this.frmadddoctors_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -149,11 +148,11 @@
         private System.Windows.Forms.TextBox txtLastName;
         private System.Windows.Forms.TextBox txtName;
         private System.Windows.Forms.TextBox txtMedicalCouncil;
-        private System.Windows.Forms.TextBox txtSpecialties;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button btnsave;
+        private System.Windows.Forms.RichTextBox txtSpecialties;
     }
 }

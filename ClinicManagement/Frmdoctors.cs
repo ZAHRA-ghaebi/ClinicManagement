@@ -42,16 +42,16 @@ namespace ClinicManagement
                 }
             }
 
-                if (e.ColumnIndex == dgvDrs.Columns["coledit"].Index)
-                {
+                //if (e.ColumnIndex == dgvDrs.Columns["coledit"].Index)
+                //{
                 
-                var frmEdit = new frmEdit();
-                frmEdit.ShowDialog();
+                //var frmEdit = new frmEdit();
+                //frmEdit.ShowDialog();
               
-                dgvDrs.Refresh();
+                //dgvDrs.Refresh();
             }
             
-        }
+        
 
         private void Frmdoctors_Load(object sender, EventArgs e)
         {

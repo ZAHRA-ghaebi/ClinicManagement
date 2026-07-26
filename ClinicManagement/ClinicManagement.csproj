@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="Doctor.cs" />
     <Compile Include="DrManager.cs" />
+    <Compile Include="extensionmethod.cs" />
     <Compile Include="frmadddoctors.cs">
       <SubType>Form</SubType>
     </Compile>

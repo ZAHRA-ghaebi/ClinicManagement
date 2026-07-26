@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -20,7 +21,7 @@ namespace ClinicManagement
         private void btnsave_Click(object sender, EventArgs e)
         {
             Doctor dr = new Doctor();
-            dr.Specialties = txtSpecialties.Text;
+            Regex.Split(txtSpecialties.Text,"/r/n?/r/n");
             dr.MedicalCouncil= txtMedicalCouncil.Text;
             dr.LastName= txtLastName.Text;
             dr.Name = txtName.Text;

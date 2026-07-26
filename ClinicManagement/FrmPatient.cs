@@ -28,12 +28,8 @@ namespace ClinicManagement
         private void btnSave_Click(object sender, EventArgs e)
         {
             Patient patient = new Patient(txtName.Text, txtLastName.Text);
-            
-            PrintData(patient);
-            //Patient.FirstName = txtName.Text;
-            //Patient.LastName = txtLastName.Text;
-            //Patient.NationalCode = txtNationalCode.Text;
-            //Patient.MobileNumber = txtMobileNumber.Text;
+            patient.NationalCode = txtNationalCode.Text;
+            patient.MobileNumber = txtMobileNumber.Text.IsMobileNumber().ToString();
 
             PatientManager PatientManager = new PatientManager();
 
