@@ -2,22 +2,12 @@
 
 namespace ClinicManagement
 {
-    public class Patient
+    public class Patient:person
     {
         public Patient(string firstName, string lastName)
         {
             FirstName = firstName;
             LastName = lastName;
-        }
-        public int Id { get; set; }
-        public string FirstName { get; private set; }
-        public string LastName { get; private set; }
-        public string FullName
-        {
-            get
-            {
-                return FirstName + " " + LastName;
-            }
         }
         private string nationalCode;
 
@@ -29,11 +19,23 @@ namespace ClinicManagement
 
         public string MobileNumber { get; set; }
 
-        public Result Validate()
+        public override Result ValiDate()
         {
+            var valiDate = base.ValiDate();
+            if (!valiDate.Success)
+                return valiDate;
             if (NationalCode.Length != 10)
             {
-                return Result.Failed("کدملی نامعتبر");
+                return Result.Failed("کدملی باید 10 رقمی باشد");
+            }
+            if (string.IsNullOrEmpty(nationalCode))
+            {
+                return Result.Failed(" لطفا کدملی را وارد کنید");
+            }
+            string isMobil=MobileNumber.IsMobileNumber();
+            if (isMobil=="0")
+            {
+                return Result.Failed("شماره موبایل رادرست وارد کنید");
             }
 
             return Result.Ok();

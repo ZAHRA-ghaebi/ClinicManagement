@@ -9,6 +9,7 @@ namespace ClinicManagement
 {
     public partial class FrmPatients : Form
     {
+        PatientManager patientManager = new PatientManager();
         public FrmPatients()
         {
             InitializeComponent();
@@ -24,19 +25,19 @@ namespace ClinicManagement
             FrmAddPatient frm = new FrmAddPatient();
 
             frm.ShowDialog();
-            PatientManager PatientManager = new PatientManager();
-            dgvPatient.DataSource = PatientManager.GetPatients().ToList();
+            
+            dgvPatient.DataSource = patientManager.GetPatients().ToList();
         }
 
         private void dgvPatient_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-           // var p = new Patient();
-
+            
+            
             if (e.ColumnIndex == dgvPatient.Columns["ColDelete"].Index)
             {
-                
-
-                MessageBox.Show(e.RowIndex.ToString());
+                int columns = Convert.ToInt32( dgvPatient.Rows[e.RowIndex].Cells["ID"].Value);
+                patientManager.RemoveByID(columns);
+                dgvPatient.DataSource=patientManager.GetPatients().ToList(); 
             }
         }
 

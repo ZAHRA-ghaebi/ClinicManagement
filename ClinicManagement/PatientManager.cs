@@ -1,69 +1,47 @@
 ﻿using System.Collections.Generic;
+using System.Security.Policy;
+using System.Windows.Forms.VisualStyles;
 
 namespace ClinicManagement
 {
     internal class PatientManager
     {
-        private static List<Patient> Patients;
+        private static List<Patient> patients = new List<Patient>();
 
         public List<Patient> GetPatients()
         {
-            return Patients;
+            return new List<Patient>(patients);
         }
+
 
         public Result AddPatient(Patient patient)
         {
-            if (string.IsNullOrEmpty(patient.NationalCode))
-            {
-                return Result.Failed("کدملی را وارد کن");
-            }
-            if (patient.NationalCode.Length != 10)
-            {
-                return Result.Failed("کدملی نامعتبر");
-            }
-            if (Patients == null)
-                Patients = new List<Patient>();
-
-            int c = Patients.Count;
-            int id;
-            if (Patients.Count > 0)
-                id = Patients[c - 1].Id;
-            else
-                id = 0;
-
-            id++;
-
-            patient.Id = id;
-
-            Patients.Add(patient);
-            return Result.Ok();
-        }
-
-        public Result UpdatePatient(Patient patient)
-        {
-            var validate = patient.Validate();
+            var validate = patient.ValiDate();
 
             if (!validate.Success)
                 return validate;
 
-
-            if (Patients == null)
-                Patients = new List<Patient>();
-
-            int c = Patients.Count;
-            int id;
-            if (Patients.Count > 0)
-                id = Patients[c - 1].Id;
-            else
-                id = 0;
-
-            id++;
-
-            patient.Id = id;
-
-            Patients.Add(patient);
+            patients.Add(patient);
             return Result.Ok();
         }
+        public int NewID()
+        {
+            if (patients.Count == 0)
+                return 1;
+            else
+                return patients[patients.Count - 1].ID + 1;
+        }
+        public void RemoveByID(int ID)
+        {
+            for (int i = 0; i < patients.Count; i++)
+            {
+                if (patients[i].ID == ID)
+                {
+                    patients.RemoveAt(i);
+                    break;
+                }
+            }
 
+        }
     }
 }

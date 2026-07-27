@@ -30,9 +30,9 @@ namespace ClinicManagement
             Patient patient = new Patient(txtName.Text, txtLastName.Text);
             patient.NationalCode = txtNationalCode.Text;
             patient.MobileNumber = txtMobileNumber.Text.IsMobileNumber().ToString();
-
+            
             PatientManager PatientManager = new PatientManager();
-
+            patient.ID=PatientManager.NewID();
             var result = PatientManager.AddPatient(patient);
 
             if (result.Success)

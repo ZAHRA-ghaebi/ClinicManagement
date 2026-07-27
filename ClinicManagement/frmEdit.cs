@@ -23,7 +23,7 @@ namespace ClinicManagement
            
             dr.Specialties = txtSpecialties2.Text;
             dr.LastName = txtLastName2.Text;
-            dr.Name = txtName2.Text;
+            dr.FirstName = txtName2.Text;
             dr.MedicalCouncil= txtMedicalCouncil2.Text;
             this.Close();
         }

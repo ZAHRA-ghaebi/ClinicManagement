@@ -21,17 +21,17 @@ namespace ClinicManagement
         private void btnsave_Click(object sender, EventArgs e)
         {
             Doctor dr = new Doctor();
-            Regex.Split(txtSpecialties.Text,"/r/n?/r/n");
+            Regex.Split(txtSpecialties.Text,"\r\n?\r\n");
             dr.MedicalCouncil= txtMedicalCouncil.Text;
             dr.LastName= txtLastName.Text;
-            dr.Name = txtName.Text;
+            dr.FirstName = txtName.Text;
             var drmanager = new DrManager();
             var result = drmanager.AddDr(dr);
              
-            if(result.Succsed)
+            if(result.Success)
                 MessageBox.Show("succsed");
             else
-                MessageBox.Show(result.Msg);
+                MessageBox.Show(result.Message);
         }
     }
 }

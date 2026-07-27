@@ -37,6 +37,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.txtMobileNumber = new System.Windows.Forms.TextBox();
             this.btnSave = new System.Windows.Forms.Button();
+            this.numericTextBox1 = new ClinicManagement.NumericTextBox();
             this.SuspendLayout();
             // 
             // label1
@@ -122,11 +123,19 @@
             this.btnSave.UseVisualStyleBackColor = true;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
+            // numericTextBox1
+            // 
+            this.numericTextBox1.Location = new System.Drawing.Point(51, 184);
+            this.numericTextBox1.Name = "numericTextBox1";
+            this.numericTextBox1.Size = new System.Drawing.Size(100, 34);
+            this.numericTextBox1.TabIndex = 3;
+            // 
             // FrmAddPatient
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(528, 528);
+            this.Controls.Add(this.numericTextBox1);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.txtMobileNumber);
             this.Controls.Add(this.label4);
@@ -157,5 +166,6 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtMobileNumber;
         private System.Windows.Forms.Button btnSave;
+        private NumericTextBox numericTextBox1;
     }
 }
