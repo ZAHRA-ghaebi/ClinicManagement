@@ -38,6 +38,7 @@
             this.txtMobileNumber = new System.Windows.Forms.TextBox();
             this.btnSave = new System.Windows.Forms.Button();
             this.numericTextBox1 = new ClinicManagement.NumericTextBox();
+            this.button1 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
@@ -125,16 +126,27 @@
             // 
             // numericTextBox1
             // 
-            this.numericTextBox1.Location = new System.Drawing.Point(51, 184);
+            this.numericTextBox1.Location = new System.Drawing.Point(40, 81);
             this.numericTextBox1.Name = "numericTextBox1";
             this.numericTextBox1.Size = new System.Drawing.Size(100, 34);
             this.numericTextBox1.TabIndex = 3;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(40, 243);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(100, 64);
+            this.button1.TabIndex = 4;
+            this.button1.Text = "حذف";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // FrmAddPatient
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(528, 528);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.numericTextBox1);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.txtMobileNumber);
@@ -167,5 +179,6 @@
         private System.Windows.Forms.TextBox txtMobileNumber;
         private System.Windows.Forms.Button btnSave;
         private NumericTextBox numericTextBox1;
+        private System.Windows.Forms.Button button1;
     }
 }

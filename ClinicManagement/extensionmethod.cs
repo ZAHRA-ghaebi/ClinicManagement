@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace ClinicManagement
 {
@@ -19,7 +21,21 @@ namespace ClinicManagement
                 return mobileNumber;
             else
                 return defultValu;
+        }
+        public static void ClearAllTextBox(this Control control)
+        {
+            foreach (Control item in control.Controls)
+            {
+                if (item is TextBox)
+                {
+                     ((TextBox)item).Text = "";
 
+                }
+                if(item.HasChildren)
+                {
+                    ClearAllTextBox(item);
+                }
+            }
         }
     }
 }

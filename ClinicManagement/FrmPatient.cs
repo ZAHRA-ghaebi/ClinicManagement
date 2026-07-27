@@ -49,5 +49,10 @@ namespace ClinicManagement
         {
             MessageBox.Show($"{patient.FirstName} {patient.LastName}");
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            this.ClearAllTextBox();
+        }
     }
 }
